@@ -28,11 +28,12 @@ export const registerUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         // create User
-        const newUser = new User.create({
+        const newUser = await User.create({
             name,
             email: email.trim().toLowerCase(),
             password: hashedPassword
         });
+        // await newUser.save();
 
         // send response
         res.status(201).json({

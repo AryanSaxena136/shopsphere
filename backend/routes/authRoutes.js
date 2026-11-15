@@ -15,7 +15,7 @@ router.post("/register", registerUser);
 router.post("/login", loginUser);
 
 // any Authenticated user
-router.get("/profie", protect, getProfile);
+router.get("/profile", protect, getProfile);
 
 // only admins
 router.get("/admin-test", protect, adminOnly, (req, res) =>{

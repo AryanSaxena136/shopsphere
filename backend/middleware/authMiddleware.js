@@ -41,7 +41,7 @@ export const protect = async(req, res, next) => {
 };
 
 // ADMIN AUTHORIZATION
-export const adminOnly = (res, req, next) => {
+export const adminOnly = (req, res, next) => {
     if(req.user && req.user.role === 'admin') {
         return next();
     }
