@@ -1,4 +1,4 @@
-import Product from "../models/Product";
+import Product from "../models/Product.js";
 
 // create product
 export const createProduct = async (req, res) =>{
@@ -21,7 +21,7 @@ export const createProduct = async (req, res) =>{
 
         if(
             !Number.isFinite(Number(price)) ||
-            !Number.isFinite(Numner(stock)) ||
+            !Number.isFinite(Number(stock)) ||
             Number(price)<0 ||
             !Number.isInteger(Number(stock)) ||
             Number(stock)<0
@@ -40,7 +40,8 @@ export const createProduct = async (req, res) =>{
             stock
         });
         res.status(201).json({
-            message:"Product created successfully"
+            message:"Product created successfully",
+            product
         });
 
 
@@ -56,13 +57,106 @@ export const createProduct = async (req, res) =>{
 // GET ALL PRODUCTS
 export const getProducts = async (req, res) => {
     try{
-        const products = await Product.find();
+        
+        const{
+            search,
+            category,
+            minPrice,
+            maxPrice,
+            page=1,
+            limit = 10,
+            sort = "newest"
+        } = req.query;
+
+        const currentPage = Number(page);
+        const pageSize = Number(limit);
+        if(
+            !Number.isInteger(currentPage) ||
+            !Number.isInteger(pageSize) ||
+            currentPage<1 ||
+            pageSize<1 ||
+            pageSize>100
+        ) {
+            return res.status(400).json({
+                message: "invalid Pagination values"
+            });
+        }
+
+        // Build MobgoDB filter
+        const filter = {};
+        if(search){
+            const safeSearch = search.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                "\\$&"
+            );
+
+            filter.name = {
+                $regex: safeSearch,
+                $options: "i"
+            };
+
+        }
+        if(category) {
+            filter.category = category;
+        }
+
+        if(minPrice !== undefined || maxPrice !== undefined){
+            filter.price = {};
+            if(minPrice !== undefined){
+                filter.price.$gte = Number(minPrice);
+            }
+            if(maxPrice !== undefined){
+                filter.price.$lte = Number(maxPrice);
+            }
+
+            if(
+                Object.values(filter.price).some(
+                    value =>!Number.isFinite(value) ||
+                    value<0
+                ) ||
+                (filter.price.$gte !== undefined &&
+                    filter.price.$lte !== undefined &&
+                    filter.prite.$gte > filter.price.$lte
+                )
+            ) {
+                return res.status(400).json({
+                    message : "Imvalid price range"
+                });
+            }
+            
+        }
+
+
+
+        // sorting
+        let sortOption = {createdAt: -1};
+
+        if(sort === "Price_asc") {
+            sortOption = {pirice: 1};
+
+        }else if(sort === "price_desc") {
+            sortOption = {price: -1};
+        }
+        const skip = (currentPage -1)*pageSize;
+        const products = await Product.find(filter)
+            .sort(sortOption)
+            .skip(skip)
+            .limit(pageSize);
+
+        const totalProducts = await Product.countDocuments(filter);
         res.status(200).json({
-            count: products.length,
+            totalProducts,
+            currentPage,
+            totalPages: Math.ceil(totalProducts / pageSize),
             products
         });
 
+
+
+
     }catch(error) {
+        console.error(error);
+
         res.status(500).json({
             message: "Failed to fetch products"
         });
@@ -154,7 +248,7 @@ export const updateProduct = async (req, res) => {
 };
 
 // delete a Product
-export const deleteProduct = await(req, res) => {
+export const deleteProduct = async (req, res) => {
     try{
         const product = await Product.findByIdAndDelete(req.params.id);
 
@@ -164,8 +258,8 @@ export const deleteProduct = await(req, res) => {
             });
         }
         res.status(200).json({
-            product,
-            message: "Product delete Successfully"
+            message: "Product delete Successfully",
+            product
         });
 
     }catch (error) {

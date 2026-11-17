@@ -1,0 +1,26 @@
+backend/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+├── controllers/
+├── routes/
+├── middleware/
+│
+├── .env
+├── server.js
+└── package.json
+
+
+4. Build the registration API
+backend/
+├── controllers/
+│   └── authController.js
+├── routes/
+│   └── authRoutes.js
+├── middleware/
+│   └── authMiddleware.js
+├── models/
+│   └── User.js
+└── server.js
