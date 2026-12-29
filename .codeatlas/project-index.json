@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-29T15:51:40.098Z",
+  "rootPath": "/home/aryan/Desktop/shopsphere",
+  "summary": {
+    "totalFiles": 18,
+    "totalEdges": 21,
+    "totalLines": 1611,
+    "languages": [
+      "js"
+    ],
+    "flowStages": {
+      "start": 1,
+      "main": 12,
+      "core": 4,
+      "helpers": 1
+    }
+  },
+  "files": [
+    {
+      "path": "backend/config/db.js",
+      "fileType": "module",
+      "stage": "helpers",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 12,
+      "size": 319,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 2
+      },
+      "crossStageLinks": 1,
+      "impactScore": 2,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 6,
+      "hotspotLevel": "low",
+      "summary": "Support or shared utility code. Functions: connectDB",
+      "functions": [
+        "connectDB"
+      ],
+      "classes": [],
+      "exports": [],
+      "imports": [],
+      "usedBy": [
+        "backend/server.js"
+      ]
+    },
+    {
+      "path": "backend/controllers/authController.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 133,
+      "size": 3552,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 3
+      },
+      "crossStageLinks": 1,
+      "impactScore": 3,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 10,
+      "hotspotLevel": "low",
+      "summary": "Main orchestration code. Functions: registerUser, loginUser, getProfile",
+      "functions": [
+        "registerUser",
+        "loginUser",
+        "getProfile"
+      ],
+      "classes": [],
+      "exports": [
+        "registerUser",
+        "loginUser",
+        "getProfile"
+      ],
+      "imports": [
+        "backend/models/User.js"
+      ],
+      "usedBy": [
+        "backend/routes/authRoutes.js"
+      ]
+    },
+    {
+      "path": "backend/controllers/cartController.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 287,
+      "size": 7069,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 5
+      },
+      "crossStageLinks": 2,
+      "impactScore": 5,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 13,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Functions: addToCart, getCart, updateCartItem, removeFromCart",
+      "functions": [
+        "addToCart",
+        "getCart",
+        "updateCartItem",
+        "removeFromCart",
+        "clearCart"
+      ],
+      "classes": [],
+      "exports": [
+        "addToCart",
+        "getCart",
+        "updateCartItem",
+        "removeFromCart",
+        "clearCart"
+      ],
+      "imports": [
+        "backend/models/Cart.js",
+        "backend/models/Product.js"
+      ],
+      "usedBy": [
+        "backend/routes/cartRoutes.js"
+      ]
+    },
+    {
+      "path": "backend/controllers/orderController.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 291,
+      "size": 8048,
+      "collaboration": {
+        "status": "collaborative",
+        "impact": "bridge",
+        "summary": "Connects multiple parts of the code flow.",
+        "score": 10
+      },
+      "crossStageLinks": 3,
+      "impactScore": 10,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 15,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Functions: placeOrder, getMyOrders, getOrderById, getAllOrders",
+      "functions": [
+        "placeOrder",
+        "getMyOrders",
+        "getOrderById",
+        "getAllOrders",
+        "updateOrderStatus"
+      ],
+      "classes": [],
+      "exports": [
+        "placeOrder",
+        "getMyOrders",
+        "getOrderById",
+        "getAllOrders",
+        "updateOrderStatus"
+      ],
+      "imports": [
+        "backend/models/Cart.js",
+        "backend/models/Product.js",
+        "backend/models/Order.js"
+      ],
+      "usedBy": [
+        "backend/routes/orderRoutes.js"
+      ]
+    },
+    {
+      "path": "backend/controllers/productController.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 279,
+      "size": 6797,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 3
+      },
+      "crossStageLinks": 1,
+      "impactScore": 3,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 11,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Functions: createProduct, getProducts, getProductById, updateProduct",
+      "functions": [
+        "createProduct",
+        "getProducts",
+        "getProductById",
+        "updateProduct",
+        "deleteProduct"
+      ],
+      "classes": [],
+      "exports": [
+        "createProduct",
+        "getProducts",
+        "getProductById",
+        "updateProduct",
+        "deleteProduct"
+      ],
+      "imports": [
+        "backend/models/Product.js"
+      ],
+      "usedBy": [
+        "backend/routes/productRoutes.js"
+      ]
+    },
+    {
+      "path": "backend/middleware/authMiddleware.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 51,
+      "size": 1285,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 3
+      },
+      "crossStageLinks": 0,
+      "impactScore": 3,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 13,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Functions: protect, adminOnly",
+      "functions": [
+        "protect",
+        "adminOnly"
+      ],
+      "classes": [],
+      "exports": [
+        "protect",
+        "adminOnly"
+      ],
+      "imports": [],
+      "usedBy": [
+        "backend/routes/cartRoutes.js",
+        "backend/routes/orderRoutes.js",
+        "backend/routes/productRoutes.js"
+      ]
+    },
+    {
+      "path": "backend/models/Cart.js",
+      "fileType": "module",
+      "stage": "core",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 39,
+      "size": 738,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 4
+      },
+      "crossStageLinks": 2,
+      "impactScore": 4,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 10,
+      "hotspotLevel": "low",
+      "summary": "Core business logic. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [],
+      "usedBy": [
+        "backend/controllers/cartController.js",
+        "backend/controllers/orderController.js"
+      ]
+    },
+    {
+      "path": "backend/models/Order.js",
+      "fileType": "module",
+      "stage": "core",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 113,
+      "size": 2199,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 2
+      },
+      "crossStageLinks": 1,
+      "impactScore": 2,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 8,
+      "hotspotLevel": "low",
+      "summary": "Core business logic. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [],
+      "usedBy": [
+        "backend/controllers/orderController.js"
+      ]
+    },
+    {
+      "path": "backend/models/Product.js",
+      "fileType": "module",
+      "stage": "core",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 49,
+      "size": 761,
+      "collaboration": {
+        "status": "collaborative",
+        "impact": "bridge",
+        "summary": "Connects multiple parts of the code flow.",
+        "score": 12
+      },
+      "crossStageLinks": 4,
+      "impactScore": 12,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 16,
+      "hotspotLevel": "medium",
+      "summary": "Core business logic. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [],
+      "usedBy": [
+        "backend/controllers/cartController.js",
+        "backend/controllers/orderController.js",
+        "backend/controllers/productController.js",
+        "backend/scripts/seedProducts.js"
+      ]
+    },
+    {
+      "path": "backend/models/User.js",
+      "fileType": "module",
+      "stage": "core",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 33,
+      "size": 582,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 2
+      },
+      "crossStageLinks": 1,
+      "impactScore": 2,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 7,
+      "hotspotLevel": "low",
+      "summary": "Core business logic. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [],
+      "usedBy": [
+        "backend/controllers/authController.js"
+      ]
+    },
+    {
+      "path": "backend/routes/authRoutes.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 29,
+      "size": 588,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 3
+      },
+      "crossStageLinks": 1,
+      "impactScore": 3,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 8,
+      "hotspotLevel": "low",
+      "summary": "Main orchestration code. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/controllers/authController.js"
+      ],
+      "usedBy": [
+        "backend/server.js"
+      ]
+    },
+    {
+      "path": "backend/routes/cartRoutes.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 28,
+      "size": 574,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 4
+      },
+      "crossStageLinks": 1,
+      "impactScore": 4,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 10,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/controllers/cartController.js",
+        "backend/middleware/authMiddleware.js"
+      ],
+      "usedBy": [
+        "backend/server.js"
+      ]
+    },
+    {
+      "path": "backend/routes/orderRoutes.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 35,
+      "size": 632,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 5
+      },
+      "crossStageLinks": 1,
+      "impactScore": 5,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 14,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/controllers/orderController.js",
+        "backend/middleware/authMiddleware.js"
+      ],
+      "usedBy": [
+        "backend/server.js",
+        "backend/tests/orderRoutes.test.js"
+      ]
+    },
+    {
+      "path": "backend/routes/productRoutes.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 28,
+      "size": 589,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 4
+      },
+      "crossStageLinks": 1,
+      "impactScore": 4,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 10,
+      "hotspotLevel": "medium",
+      "summary": "Main orchestration code. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/controllers/productController.js",
+        "backend/middleware/authMiddleware.js"
+      ],
+      "usedBy": [
+        "backend/server.js"
+      ]
+    },
+    {
+      "path": "backend/scripts/seedProducts.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 70,
+      "size": 2118,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 2
+      },
+      "crossStageLinks": 1,
+      "impactScore": 2,
+      "isDeadCode": true,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 6,
+      "hotspotLevel": "low",
+      "summary": "Main orchestration code. Type: module",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/models/Product.js"
+      ],
+      "usedBy": []
+    },
+    {
+      "path": "backend/server.js",
+      "fileType": "module",
+      "stage": "start",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 63,
+      "size": 1347,
+      "collaboration": {
+        "status": "collaborative",
+        "impact": "bridge",
+        "summary": "Connects multiple parts of the code flow.",
+        "score": 15
+      },
+      "crossStageLinks": 5,
+      "impactScore": 15,
+      "isDeadCode": false,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 14,
+      "hotspotLevel": "medium",
+      "summary": "Entry or startup logic. Functions: startServer",
+      "functions": [
+        "startServer"
+      ],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/config/db.js",
+        "backend/routes/authRoutes.js",
+        "backend/routes/productRoutes.js",
+        "backend/routes/cartRoutes.js",
+        "backend/routes/orderRoutes.js"
+      ],
+      "usedBy": []
+    },
+    {
+      "path": "backend/tests/orderRoutes.test.js",
+      "fileType": "test",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 55,
+      "size": 1701,
+      "collaboration": {
+        "status": "connected",
+        "impact": "leaf",
+        "summary": "Part of the local code flow with a focused role.",
+        "score": 1
+      },
+      "crossStageLinks": 0,
+      "impactScore": 1,
+      "isDeadCode": true,
+      "isOrphan": false,
+      "isCircular": false,
+      "hotspotScore": 6,
+      "hotspotLevel": "low",
+      "summary": "Main orchestration code. Type: test",
+      "functions": [],
+      "classes": [],
+      "exports": [],
+      "imports": [
+        "backend/routes/orderRoutes.js"
+      ],
+      "usedBy": []
+    },
+    {
+      "path": "frontend/prac.js",
+      "fileType": "module",
+      "stage": "main",
+      "lang": "js",
+      "ext": ".js",
+      "lines": 16,
+      "size": 419,
+      "collaboration": {
+        "status": "isolated",
+        "impact": "solo",
+        "summary": "No local collaboration links yet.",
+        "score": 0
+      },
+      "crossStageLinks": 0,
+      "impactScore": 0,
+      "isDeadCode": true,
+      "isOrphan": true,
+      "isCircular": false,
+      "hotspotScore": 3,
+      "hotspotLevel": "low",
+      "summary": "Main orchestration code. Functions: loadData",
+      "functions": [
+        "loadData"
+      ],
+      "classes": [],
+      "exports": [],
+      "imports": [],
+      "usedBy": []
+    }
+  ]
+}

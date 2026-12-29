@@ -24,3 +24,13 @@ backend/
 ├── models/
 │   └── User.js
 └── server.js
+
+
+ext development milestones
+- Hour 5: Cart and order database models.
+- Hours 6–7: Cart APIs, checkout and order management.
+- Hours 8–10: React frontend.
+- Hours 11–12: Frontend/backend integration.
+- Hour 13: Admin dashboard.
+- Hour 14: Testing and GitHub.
+- Hour 15: Deployment.
